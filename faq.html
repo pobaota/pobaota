@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>破宝塔常见问题 - 宝塔面板纯净开心版无法访问、bt default 与重置密码</title>
+  <meta name="description" content="破宝塔 Linux 面板 25 项高频运维问题排查手册：安装后浏览器打不开面板、安全组与 firewalld/ufw 放行、HTTPS 不是私密连接自签名证书说明、bt default 查看账号与安全入口、bt 5 重置密码、MySQL 启动失败与磁盘 inode 满清理。">
+  <meta name="keywords" content="破宝塔,宝塔无法访问,宝塔面板打不开,bt default,bt 5,重置密码,面板端口,port.pl,安全入口,bt restart,安全组,防火墙,MySQL无法启动,磁盘空间不足,宝塔纯净版,宝塔开心版,免费Linux服务器管理工具">
+  <link rel="canonical" href="https://www.pobaota.com/faq.html">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="破宝塔">
+  <meta property="og:title" content="破宝塔常见问题 - 宝塔面板纯净开心版无法访问、bt default 与重置密码">
+  <meta property="og:description" content="安装后面板无法访问、安全组放行、bt default 查看登录地址、bt 5 重置密码、自签名 SSL 与数据库排障完整解答。">
+  <meta property="og:url" content="https://www.pobaota.com/faq.html">
+  <meta property="og:image" content="https://www.pobaota.com/brand/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="brand/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"安装破宝塔面板前主机需要满足什么条件？","acceptedAnswer":{"@type":"Answer","text":"请使用全新 64 位 Linux 系统（推荐 Debian 12、Ubuntu 22/24、Rocky Linux 9、OpenCloudOS 9），内存不少于 1 GB（生产建议 2 GB+），切勿在已装有 Nginx/Apache/MySQL 或其他面板的环境中重复覆盖安装。"}},{"@type":"Question","name":"稳定版 12.0.0 和正式版 13.1.0 应该怎么选择？","acceptedAnswer":{"@type":"Answer","text":"生产环境、企业业务希望长期稳定减少变更时选择稳定版 12.0.0；新机器希望持续获得新版功能与安全特性时选择正式版 13.1.0（推荐搭配 Debian 12）。两者均免绑定账号且共用软件商店。"}},{"@type":"Question","name":"安装完成后浏览器打不开面板怎么办？","acceptedAnswer":{"@type":"Answer","text":"按四步排查：1. 执行 cat /www/server/panel/data/port.pl 查看面板端口；2. 在云厂商控制台安全组入站规则放行该 TCP 端口；3. 本机 firewalld 或 ufw 放行该端口；4. 执行 bt restart 后再执行 bt default，复制完整带安全入口的外网地址访问。"}},{"@type":"Question","name":"如何查看面板默认登录地址、账号和密码？","acceptedAnswer":{"@type":"Answer","text":"在 SSH 终端以 root 身份执行 bt default（或 bt 14），终端会直接打印完整的外网面板地址、内网地址、安全入口路径与默认用户名。"}},{"@type":"Question","name":"忘记了宝塔面板登录密码如何重置？","acceptedAnswer":{"@type":"Answer","text":"SSH 登录服务器后执行 bt 5，按终端提示输入新密码回车即可立即生效；若需修改登录用户名可执行 bt 6。"}},{"@type":"Question","name":"浏览器提示“您的连接不是私密连接”或不安全怎么办？","acceptedAnswer":{"@type":"Answer","text":"面板默认启用自签名 HTTPS 加密传输，浏览器提示证书不受信任属于正常现象，点击“高级”并选择“继续前往”即可正常登录。"}},{"@type":"Question","name":"访问面板提示“请使用正确的入口登录面板”或 404 怎么办？","acceptedAnswer":{"@type":"Answer","text":"说明访问链接缺少随机安全入口路径。请在 SSH 执行 bt default 获取带安全入口后缀的完整登录 URL，切勿只输入 IP:端口。"}},{"@type":"Question","name":"破宝塔安装后需要绑定手机号或宝塔官方账号吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。安装完成后输入终端给出的账号密码即可直接使用全部面板功能与软件商店，无需绑定手机号或官方账号。"}},{"@type":"Question","name":"软件商店安装 Nginx、MySQL 或 PHP 失败如何排查？","acceptedAnswer":{"@type":"Answer","text":"查看面板右上角任务列表的安装日志末尾报错，先执行 df -h 与 free -m 检查磁盘与内存；小内存主机建议优先选择极速安装而非编译安装，并确保发行版版本与软件版本匹配。"}},{"@type":"Question","name":"服务器提示磁盘空间不足或 No space left on device 怎么办？","acceptedAnswer":{"@type":"Answer","text":"执行 df -h 查看磁盘容量、df -i 查看 inode 是否达到 100%，再用 du -sh /www/* 定位大目录，优先清理 /www/wwwlogs 历史切割日志、过期备份包及 /tmp 临时文件。"}}]}
+  </script>
+</head>
+<body>
+  <div class="fx" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./"><span class="mark"><img src="brand/logo.png" width="28" height="28" alt="破宝塔面板"></span><span>破宝塔</span></a>
+      <nav class="nav" aria-label="主导航">
+        <a href="./">首页</a>
+        <a href="install/12.html">稳定版 12</a>
+        <a href="install/13.html">正式版 13</a>
+        <a href="commands.html">bt 命令大全</a>
+        <a class="on" href="faq.html">常见问题</a>
+        <a href="changelog.html">更新日志</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap page">
+    <p class="crumb"><a href="./">首页</a> / 常见问题</p>
+    <h1>破宝塔常见问题与排障指南</h1>
+    <p class="lede lede-left">以下 25 项高频解答适用于稳定版 12.0.0 与正式版 13.1.0。文中所有终端指令均需在 SSH 中以 <code>root</code> 权限执行；完整维护指令速查见 <a href="commands.html">宝塔 bt 命令行大全</a>。</p>
+
+    <nav class="faq-toc" aria-label="问题分类跳转">
+      <a href="#sec-install">一、安装与系统兼容</a>
+      <a href="#sec-login">二、登录与面板打不开</a>
+      <a href="#sec-cmd">三、常用 bt 运维命令</a>
+      <a href="#sec-web">四、网站、SSL 与运行环境</a>
+      <a href="#sec-ops">五、磁盘、防火墙与安全备份</a>
+    </nav>
+
+    <section class="block" id="sec-install">
+      <h2>一、安装与系统兼容</h2>
+      <div class="faq-grid">
+        <article class="faq-card">
+          <h3>1. 安装前 Linux 主机需要满足什么条件？</h3>
+          <p>请使用 64 位纯净 Linux 操作系统，内存建议不少于 1 GB（生产环境部署 MySQL 8.0 建议 2 GB 及以上），系统盘至少预留 10 GB 以上可用空间。请务必使用全新初始化的系统镜像，不要在已经装有 Apache、Nginx、MySQL 或其他控制面板的主机上覆盖安装，以免引发端口与服务配置冲突。</p>
+        </article>
+        <article class="faq-card">
+          <h3>2. 破宝塔支持哪些 Linux 发行版？</h3>
+          <p>推荐首选 <a href="guides/debian.html">Debian 12</a>、<a href="guides/ubuntu.html">Ubuntu 22.04 / 24.04 LTS</a>、OpenCloudOS 9、Alibaba Cloud Linux 3 以及 <a href="guides/centos.html">Rocky Linux 9 / AlmaLinux 9</a>。同时向下兼容 Debian 10+、Ubuntu 18.04+ 与已配置可用 Vault 源的 CentOS 7.x。在较新的系统内核上编译过于陈旧的 PHP 5.x 或 MySQL 5.5 可能受上游依赖限制失败，建议搭配主流新版本运行环境。</p>
+        </article>
+        <article class="faq-card">
+          <h3>3. 稳定版 12.0.0 和正式版 13.1.0 应该如何选择？</h3>
+          <p>企业业务、生产环境希望长期稳定运行且尽量减少界面与底层变更时，优先选择 <a href="install/12.html">稳定版 12.0.0</a>（仅做缺陷与安全修复）；新开云服务器、希望持续跟进新版面板特性与现代系统适配时，选择 <a href="install/13.html">正式版 13.1.0</a>。两套版本均免绑定官方账号、共用云端软件商店。详细对比表见 <a href="guides/compare.html">版本选型对比</a>。</p>
+        </article>
+        <article class="faq-card">
+          <h3>4. 第一次粘贴执行安装脚本就报错退出怎么办？</h3>
+          <p>首先确认当前终端身份是否为 <code>root</code>——Ubuntu 或 AWS/GCP 云主机默认登录普通用户，需先执行 <code>sudo -i</code> 切换到 root 后再运行安装命令。其次若提示无法解析 <code>install.pobaota.com</code> 或连接超时，请检查主机 <code>/etc/resolv.conf</code> DNS 配置与公网出站连通性；若 CentOS 7 提示 <code>yum</code> 报错，请先按 <a href="guides/centos.html">CentOS 7 停服换源指南</a> 修复系统软件源。</p>
+        </article>
+        <article class="faq-card">
+          <h3>5. 安装面板大约需要多长时间？</h3>
+          <p>安装面板核心程序通常只需 1 至 3 分钟。登录面板后在软件商店安装 Nginx、MySQL、PHP 时，选择「极速安装」一般数分钟完成，选择「编译安装」则需 10 至 30 分钟不等（视 CPU 核心数与网络带宽而定）。安装期间请保持 SSH 连接不要强制中断。</p>
+        </article>
+        <article class="faq-card">
+          <h3>6. 可以在 Windows Server 上安装吗？</h3>
+          <p>本站提供的稳定版 12.0.0 与正式版 13.1.0 均为 Linux 服务器管理面板脚本，不支持直接在 Windows 桌面或 Windows Server 上运行。建站与服务端部署建议在云厂商控制台重装为 Debian 12 或 Ubuntu 22.04 LTS 镜像。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="sec-login">
+      <h2>二、登录与面板打不开排查</h2>
+      <div class="faq-grid">
+        <article class="faq-card">
+          <h3>7. 安装成功但浏览器打不开面板地址怎么办？</h3>
+          <p>90% 以上是云安全组或系统防火墙未放行随机面板端口。请按顺序排查：① 查看当前面板端口：<code>cat /www/server/panel/data/port.pl</code>；② 登录阿里云、腾讯云、AWS 等云控制台，在「安全组 / 防火墙」入站规则中放行该 TCP 端口；③ 检查本机防火墙，firewalld 执行 <code>firewall-cmd --add-port=端口号/tcp --permanent &amp;&amp; firewall-cmd --reload</code>，ufw 执行 <code>ufw allow 端口号/tcp</code>；④ 执行 <code>bt restart</code> 重启面板后再执行 <code>bt default</code>，完整复制打印出的外网 HTTPS 地址访问。</p>
+        </article>
+        <article class="faq-card">
+          <h3>8. 如何查看默认面板地址、账号与初始密码？</h3>
+          <p>安装脚本结束时会在终端高亮打印外网面板地址、内网地址、username 与 password。日后任意时刻可在 SSH 执行 <code>bt default</code>（或 <code>bt 14</code>）再次查看登录入口与用户名；出于安全设计，初始密码若遗忘可直接执行 <code>bt 5</code> 重新设定。</p>
+        </article>
+        <article class="faq-card">
+          <h3>9. 忘记面板密码或多次输错被锁定怎么办？</h3>
+          <p>SSH 登录服务器执行 <code>bt 5</code> 即可直接重置面板密码；若因多次输错密码触发临时登录限制，可在 <code>bt</code> 交互菜单中选择清理登录限制（<code>bt 10</code>），重置后原密码立即失效。</p>
+        </article>
+        <article class="faq-card">
+          <h3>10. 如何查看或修改面板监听端口？</h3>
+          <p>查看端口可执行 <code>cat /www/server/panel/data/port.pl</code>。修改端口可在面板「面板设置」界面操作，或在终端执行 <code>bt 8</code> 输入新端口号（建议 8888–65535 之间未被占用的端口）。<strong>注意：改端口前务必先在云厂商安全组放行新端口</strong>，避免把自己挡在门外。</p>
+        </article>
+        <article class="faq-card">
+          <h3>11. 浏览器提示“您的连接不是私密连接”或证书无效？</h3>
+          <p>这是完全正常的预期保护。面板安装后默认开启自签名 HTTPS 加密，防止账号密码在公网明文传输；由于自签名证书未绑定公开域名，Chrome/Edge 会弹出隐私提示，点击页面左下角「高级」→「继续前往 (不安全)」即可安全进入面板。</p>
+        </article>
+        <article class="faq-card">
+          <h3>12. 页面提示“请使用正确的入口登录面板”或返回 404？</h3>
+          <p>面板默认启用随机 8 位「安全入口」（形如 <code>https://IP:端口/a1b2c3d4</code>）以抵御外网扫描器暴力猜解。只输入 <code>IP:端口</code> 会直接被安全入口拦截。请在 SSH 执行 <code>bt default</code> 获取带完整路径的 URL 访问。</p>
+        </article>
+        <article class="faq-card">
+          <h3>13. 登录面板后需要绑定手机号或宝塔官方账号吗？</h3>
+          <p>完全不需要。破宝塔已彻底移除强制账号绑定弹窗与付费广告横幅，安装登录后即可直接创建站点、申请 SSL 证书并在软件商店自由安装组件。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="sec-cmd">
+      <h2>三、常用 bt 运维命令</h2>
+      <div class="faq-grid">
+        <article class="faq-card">
+          <h3>14. bt 命令行工具有哪些最常用的快捷指令？</h3>
+          <p>在终端输入 <code>bt</code> 回车即可呼出中文编号菜单，也支持直接带参数运行：<code>bt start</code>（启动面板）、<code>bt stop</code>（停止面板）、<code>bt restart</code>（重启面板）、<code>bt default</code>（查看默认入口信息）、<code>bt 5</code>（修改面板密码）、<code>bt 6</code>（修改面板用户名）、<code>bt 8</code>（修改面板端口）、<code>bt 22</code>（查看面板错误日志）。完整编号对照表请查看 <a href="commands.html">宝塔 bt 命令行大全</a>。</p>
+        </article>
+        <article class="faq-card">
+          <h3>15. 执行 bt restart 重启面板会导致正在运行的网站中断吗？</h3>
+          <p>不会。面板管理进程与 Nginx、Apache、MySQL、PHP-FPM 等业务服务完全独立。执行 <code>bt restart</code> 仅重启面板 Web 控制台，线上网站与数据库不会中断。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="sec-web">
+      <h2>四、网站、HTTPS 证书与运行环境</h2>
+      <div class="faq-grid">
+        <article class="faq-card">
+          <h3>16. 装好面板后如何部署第一个网站？</h3>
+          <p>首次登录面板时可按推荐向导一键安装 LNMP（Nginx + MySQL + PHP 8.x + phpMyAdmin）。随后进入左侧「网站」→「添加站点」，填入域名与根目录，并在域名服务商处将 A 记录解析到服务器公网 IP，同时确保云安全组已放行 TCP <code>80</code> 与 <code>443</code> 端口。</p>
+        </article>
+        <article class="faq-card">
+          <h3>17. 如何为网站免费申请并自动续期 Let's Encrypt HTTPS 证书？</h3>
+          <p>点击对应站点的「设置」→「SSL」→「Let's Encrypt」，勾选已解析到本机的域名点击申请（文件验证需保持 80 端口公网可达），签发成功后开启右上角「强制 HTTPS」，面板会自动添加到期续签计划任务。请注意：站点 SSL 证书与面板自身登录用的 HTTPS 证书相互独立，互不影响。</p>
+        </article>
+        <article class="faq-card">
+          <h3>18. 软件商店安装 Nginx、MySQL 或 PHP 失败如何处理？</h3>
+          <p>点击面板右上角消息盒子打开「执行日志」查看末尾具体报错。最常见原因有三类：① 内存不足（如 1 GB 小内存主机编译安装 MySQL 8.0 被系统 OOM 终止，建议先在软件商店「Linux工具箱」添加 2 GB Swap 虚拟内存并改选极速安装）；② 磁盘空间写满（<code>df -h</code> 检查）；③ 新版系统编译过旧软件（如在 Ubuntu 24.04 编译 PHP 5.6），改装 PHP 7.4 / 8.2 即可顺利通过。</p>
+        </article>
+        <article class="faq-card">
+          <h3>19. MySQL 数据库突然无法启动怎么排查？</h3>
+          <p>打开软件商店 MySQL 设置中的「日志」查看错误原因。90% 的无故停止源于磁盘空间占满（<code>df -h</code> 达到 100% 导致无法写 PID/binlog），清理日志或多余备份释放空间后即可重新启动；其次检查 <code>3306</code> 端口是否被其他容器占用，切勿直接删除 <code>/www/server/data</code> 下的 <code>ibdata1</code> 数据文件。</p>
+        </article>
+        <article class="faq-card">
+          <h3>20. 为什么 SSH 终端里 php -v 显示的版本和网站实际版本不一致？</h3>
+          <p>破宝塔支持多个 PHP 版本并存运行：网站走的是对应版本的 <code>PHP-FPM</code> 进程（在「网站 → 设置 → PHP版本」里独立指定），而终端敲 <code>php -v</code> 调用的是全局 CLI 软链接（可在「网站 → PHP命令行版本」里按需切换）。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="sec-ops">
+      <h2>五、磁盘空间、防火墙与安全备份</h2>
+      <div class="faq-grid">
+        <article class="faq-card">
+          <h3>21. 服务器提示磁盘空间不足或 inode 耗尽如何清理？</h3>
+          <p>在 SSH 依次执行 <code>df -h</code>（查容量）和 <code>df -i</code>（查小文件 inode 数量），再用 <code>du -sh /www/*</code> 定位大头目录。优先清理 <code>/www/wwwlogs</code> 下的巨型访问日志、<code>/www/backup</code> 中过期的历史本地备份、MySQL 二进制日志（可在数据库设置中关闭或缩短 binlog 保留期）以及回收站残留文件。</p>
+        </article>
+        <article class="faq-card">
+          <h3>22. 生产环境应该如何配置网站与数据库自动备份？</h3>
+          <p>进入面板「计划任务」，分别添加「备份网站」与「备份数据库」定时任务（例如每日凌晨执行，保留最新 7 份）。强烈建议同步配置异地对象存储（S3 / OSS / COS）或定期将 <code>/www/backup</code> 同步到独立备份机，防止单机硬盘损坏导致业务与备份同时丢失。</p>
+        </article>
+        <article class="faq-card">
+          <h3>23. 排查网络时可以直接关闭系统防火墙吗？</h3>
+          <p>生产主机强烈不建议直接关闭防火墙。规范做法是遵循最小暴露原则：仅对公网放行 <code>80</code>、<code>443</code>，将 SSH（<code>22</code>）和面板管理端口限制为办公 IP 或跳板机访问，并严禁将 MySQL <code>3306</code> 或 Redis <code>6379</code> 无密码暴露在公网全网段。</p>
+        </article>
+        <article class="faq-card">
+          <h3>24. 本站提供的安装脚本安全吗？</h3>
+          <p>本站仅维护纯净透明的双通道安装脚本与云端软件源，脚本已经过完整安全审查，无后门、无暗链、无挖矿组件。请务必仅从官网 <code>www.pobaota.com</code> 复制指向 <code>install.pobaota.com</code> 的官方命令，勿混用来路不明的第三方魔改脚本。</p>
+        </article>
+        <article class="faq-card">
+          <h3>25. 卸载面板前需要注意什么？</h3>
+          <p>卸载面板程序前，请务必先将 <code>/www/wwwroot</code> 站点源码及全部 MySQL 数据库导出并下载到本机电脑核验无误。对线上正在承载业务的服务器，任何卸载或重装运行环境操作前都应先在云控制台打一份整盘快照。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <nav aria-label="页脚导航">
+      <a href="./">首页</a>
+      <a href="install/12.html">稳定版 12.0.0</a>
+      <a href="install/13.html">正式版 13.1.0</a>
+      <a href="commands.html">bt 命令大全</a>
+      <a href="guides/debian.html">Debian 安装</a>
+      <a href="guides/ubuntu.html">Ubuntu 安装</a>
+      <a href="guides/centos.html">CentOS / Rocky 安装</a>
+      <a href="guides/compare.html">版本选型对比</a>
+      <a href="changelog.html">更新日志</a>
+    </nav>
+    <p>本站提供的安装脚本已经过安全审查，可放心使用。</p>
+    <p>Copyright © 2026 破宝塔</p>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

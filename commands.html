@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>宝塔面板 bt 命令行大全 - bt default 查看账号密码、bt 5 重置密码与改端口指南</title>
+  <meta name="description" content="最新宝塔 Linux 面板 bt 命令行工具完整速查表：包含 bt default（bt 14）查看默认面板地址与安全入口、bt 5 重置密码、bt 6 修改用户名、bt 8 修改面板端口、bt 1/2/3 启停重启、取消域名与 IP 访问限制及查看错误日志命令。">
+  <meta name="keywords" content="宝塔命令大全,bt命令,bt default,bt 5,bt 14,宝塔重置密码命令,宝塔查看安全入口,宝塔修改端口命令,bt restart,port.pl,宝塔取消域名绑定,破宝塔,免费Linux服务器管理工具">
+  <link rel="canonical" href="https://www.pobaota.com/commands.html">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="破宝塔">
+  <meta property="og:title" content="宝塔面板 bt 命令行大全 - bt default 查看账号密码、bt 5 重置密码与改端口指南">
+  <meta property="og:description" content="一表查全 bt default、bt 5 改密码、bt 8 改端口、找回安全入口、清理登录限制与面板错误日志排查命令。">
+  <meta property="og:url" content="https://www.pobaota.com/commands.html">
+  <meta property="og:image" content="https://www.pobaota.com/brand/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="brand/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.pobaota.com/"},{"@type":"ListItem","position":2,"name":"宝塔 bt 命令行大全","item":"https://www.pobaota.com/commands.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"忘记宝塔面板登录地址和安全入口用什么命令查看？","acceptedAnswer":{"@type":"Answer","text":"SSH 登录服务器后以 root 执行 bt default 或输入 bt 后选择编号 14，即可打印完整的外网面板地址、内网地址、8 位安全入口与用户名。"}},{"@type":"Question","name":"宝塔面板忘记密码怎么用 SSH 命令重置？","acceptedAnswer":{"@type":"Answer","text":"在 SSH 终端执行 bt 5，根据提示输入新的面板密码并回车，新密码立即生效。"}},{"@type":"Question","name":"如何用命令查看和修改宝塔面板端口？","acceptedAnswer":{"@type":"Answer","text":"查看当前端口可执行 cat /www/server/panel/data/port.pl；修改端口可执行 bt 8 输入新端口号，修改后记得在云厂商安全组放行新 TCP 端口。"}}]}]}
+  </script>
+</head>
+<body>
+  <div class="fx" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./"><span class="mark"><img src="brand/logo.png" width="28" height="28" alt="破宝塔面板"></span><span>破宝塔</span></a>
+      <nav class="nav" aria-label="主导航">
+        <a href="./">首页</a>
+        <a href="install/12.html">稳定版 12</a>
+        <a href="install/13.html">正式版 13</a>
+        <a class="on" href="commands.html">bt 命令大全</a>
+        <a href="faq.html">常见问题</a>
+        <a href="changelog.html">更新日志</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap page">
+    <p class="crumb"><a href="./">首页</a> / 宝塔 bt 命令行大全</p>
+    <h1>宝塔面板 bt 命令行工具速查大全</h1>
+    <p class="lede lede-left">无论是忘记登录密码、找不到 8 位安全入口、误绑访问域名导致打不开面板，还是查看报错日志，都可以在 SSH 终端以 <code>root</code> 身份通过内置的 <code>bt</code> 命令行工具一键处理。适用于破宝塔稳定版 12.0.0、正式版 13.1.0 及国际版 aaPanel。</p>
+
+    <section class="block" style="padding-top:16px">
+      <h2>一、最常用的 6 条直接执行指令</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>终端命令</th>
+              <th>功能作用</th>
+              <th>典型使用场景</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>bt</code></td>
+              <td><strong>打开交互式管理菜单</strong></td>
+              <td>输入编号（1–28）交互执行各类面板维护操作</td>
+            </tr>
+            <tr>
+              <td><code>bt default</code></td>
+              <td><strong>查看面板默认入口与账号</strong></td>
+              <td>找回外网/内网登录 URL、随机安全入口路径与当前用户名</td>
+            </tr>
+            <tr>
+              <td><code>bt 5</code></td>
+              <td><strong>重置面板登录密码</strong></td>
+              <td>忘记密码或定期轮换管理员强密码，回车后即时生效</td>
+            </tr>
+            <tr>
+              <td><code>bt 6</code></td>
+              <td><strong>修改面板登录用户名</strong></td>
+              <td>将随机初始用户名改为自己便于记忆的专属管理账号</td>
+            </tr>
+            <tr>
+              <td><code>bt restart</code></td>
+              <td><strong>安全重启面板服务</strong></td>
+              <td>修改配置或面板界面卡顿时重启面板进程（不影响 Nginx/MySQL 网站运行）</td>
+            </tr>
+            <tr>
+              <td><code>bt status</code></td>
+              <td><strong>查看面板运行状态</strong></td>
+              <td>确认 <code>BT-Panel</code> 与 <code>BT-Task</code> 守护进程是否正常存活</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>二、bt 交互菜单编号功能完整对照表</h2>
+      <p class="note">在 SSH 终端输入 <code>bt</code> 回车后输入对应数字，或直接执行 <code>bt 编号</code>（如 <code>bt 14</code>）：</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>编号 / 指令</th>
+              <th>操作名称</th>
+              <th>运维注意事项</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>bt 1</code> / <code>bt start</code></td>
+              <td><strong>启动宝塔面板</strong></td>
+              <td>面板进程停止无法访问时手动拉起服务</td>
+            </tr>
+            <tr>
+              <td><code>bt 2</code> / <code>bt stop</code></td>
+              <td><strong>停止宝塔面板</strong></td>
+              <td>仅关闭管理后台端口，线上网站与数据库照常对外服务</td>
+            </tr>
+            <tr>
+              <td><code>bt 3</code> / <code>bt restart</code></td>
+              <td><strong>重启宝塔面板</strong></td>
+              <td>改端口、改证书或升级插件后推荐执行一次</td>
+            </tr>
+            <tr>
+              <td><code>bt 4</code> / <code>bt reload</code></td>
+              <td><strong>重载面板配置</strong></td>
+              <td>平滑重新加载面板配置项</td>
+            </tr>
+            <tr>
+              <td><code>bt 5</code></td>
+              <td><strong>修改面板密码</strong></td>
+              <td>输入新密码回车即可，不会在历史命令中暴露明文密码</td>
+            </tr>
+            <tr>
+              <td><code>bt 6</code></td>
+              <td><strong>修改面板用户名</strong></td>
+              <td>请勿使用 <code>admin</code> 或 <code>root</code> 等易被猜测的弱用户名</td>
+            </tr>
+            <tr>
+              <td><code>bt 8</code></td>
+              <td><strong>修改面板监听端口</strong></td>
+              <td><strong>务必先在云厂商安全组与系统防火墙放行新端口</strong>，再修改端口</td>
+            </tr>
+            <tr>
+              <td><code>bt 9</code></td>
+              <td><strong>清除面板缓存</strong></td>
+              <td>解决前端静态缓存异常或任务队列显示卡住的问题</td>
+            </tr>
+            <tr>
+              <td><code>bt 10</code></td>
+              <td><strong>清除登录限制</strong></td>
+              <td>多次输错密码导致 IP 被临时封锁无法登录时立即解锁</td>
+            </tr>
+            <tr>
+              <td><code>bt 11</code></td>
+              <td><strong>取消入口限制（慎用）</strong></td>
+              <td>关闭随机安全入口校验；排查完建议在面板设置中重新开启安全入口</td>
+            </tr>
+            <tr>
+              <td><code>bt 12</code></td>
+              <td><strong>取消域名访问限制</strong></td>
+              <td>绑定了面板访问域名但域名解析失效导致进不去后台时一键解绑</td>
+            </tr>
+            <tr>
+              <td><code>bt 13</code></td>
+              <td><strong>取消 IP 访问限制</strong></td>
+              <td>开启了授权 IP 白名单但本地办公宽带换了公网 IP 时一键解除限制</td>
+            </tr>
+            <tr>
+              <td><code>bt 14</code></td>
+              <td><strong>查看面板默认信息</strong></td>
+              <td>等同于 <code>bt default</code>，直接输出带安全入口的外网与内网完整地址</td>
+            </tr>
+            <tr>
+              <td><code>bt 15</code></td>
+              <td><strong>清理系统垃圾</strong></td>
+              <td>清理面板临时缓存与冗余安装残留文件</td>
+            </tr>
+            <tr>
+              <td><code>bt 22</code></td>
+              <td><strong>显示面板错误日志</strong></td>
+              <td>面板报 500 错误或无法启动时，直接查看 Python 运行堆栈定位原因</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>三、关键面板配置文件路径速查</h2>
+      <div class="faq-grid">
+        <article class="faq-card">
+          <h3>查看当前面板端口与安全入口文件</h3>
+          <p>查看端口号：<code>cat /www/server/panel/data/port.pl</code>；查看安全入口路径：<code>cat /www/server/panel/data/admin_path.pl</code>。拼接后的标准访问地址格式为 <code>https://服务器公网IP:端口/安全入口</code>。</p>
+        </article>
+        <article class="faq-card">
+          <h3>面板 SSL 异常导致无法打开 HTTPS 时的应急救援</h3>
+          <p>若因自行替换损坏的面板证书导致浏览器报 <code>ERR_SSL_PROTOCOL_ERROR</code> 无法进入后台，可在 SSH 执行 <code>rm -f /www/server/panel/data/ssl.pl &amp;&amp; bt restart</code> 临时退回 HTTP 模式登录，进后台修复证书后再重新开启面板 SSL。</p>
+        </article>
+      </div>
+    </section>
+
+    <article class="edition" id="install">
+      <div class="edition-head">
+        <h2>还没有安装破宝塔纯净版？</h2>
+        <span class="tag">免绑定 · 无广告</span>
+      </div>
+      <p class="blurb">无需绑定手机号，剥离官方遥测上报，云端软件商店直装。生产主机推荐使用稳定版 12.0.0，Debian 12 新机推荐正式版 13.1.0：</p>
+      <p class="script-label">稳定版 12.0.0 一键安装命令</p>
+      <div class="cmd" style="margin-bottom:14px">
+        <code>url=https://install.pobaota.com/install/installStable_12.sh; if [ -f /usr/bin/curl ]; then curl -sSO "$url"; else wget -O installStable_12.sh "$url"; fi; sudo bash installStable_12.sh</code>
+        <button type="button" class="btn" data-copy>复制命令</button>
+      </div>
+      <p class="script-label">正式版 13.1.0 一键安装命令</p>
+      <div class="cmd">
+        <code>url=https://install.pobaota.com/install/install_panel.sh; if [ -f /usr/bin/curl ]; then curl -sSO "$url"; else wget -O install_panel.sh "$url"; fi; sudo bash install_panel.sh</code>
+        <button type="button" class="btn" data-copy>复制命令</button>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap foot">
+    <nav aria-label="页脚导航">
+      <a href="./">首页</a>
+      <a href="install/12.html">稳定版 12.0.0</a>
+      <a href="install/13.html">正式版 13.1.0</a>
+      <a href="guides/debian.html">Debian 安装</a>
+      <a href="guides/ubuntu.html">Ubuntu 安装</a>
+      <a href="guides/centos.html">CentOS / Rocky 安装</a>
+      <a href="guides/compare.html">版本选型对比</a>
+      <a href="faq.html">常见问题</a>
+      <a href="changelog.html">更新日志</a>
+    </nav>
+    <p>本站提供的安装脚本已经过安全审查，可放心使用。</p>
+    <p>Copyright © 2026 破宝塔</p>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

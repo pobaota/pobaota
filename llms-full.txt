@@ -1,0 +1,50 @@
+# 破宝塔 (pobaota.com) 完整安装与运维技术参考
+
+官网地址: https://www.pobaota.com/
+产品定位: 免费、纯净、免绑定手机号的 Linux 服务器可视化管理面板（亦称宝塔纯净版、宝塔开心版、宝塔快乐版，兼容国际版 aaPanel 使用习惯）。
+
+## 1. 核心特性
+- 免绑定官方账号/手机号：安装完成后凭终端输出的随机账号密码直接登录使用。
+- 零商业弹窗广告：界面清爽克制，专注网站、数据库、SSL 证书、文件、防火墙与计划任务管理。
+- 隐私与遥测剥离：不向上游官方发送业务统计遥测或接收强制远程下发；软件商店（Nginx / Apache / MySQL / MariaDB / PostgreSQL / PHP 多版本 / Redis / Docker / phpMyAdmin）由本站云端提供。
+- 双产品线并行：
+  1. 稳定版 12.0.0 (`installStable_12.sh`)：面向生产环境与企业长期运行节点，只修复安全与稳定性缺陷，不叠加非必要新功能。
+  2. 正式版 13.1.0 (`install_panel.sh`)：面向新购云服务器，持续跟进新特性与现代发行版支持，首选推荐 Debian 12。
+
+## 2. 系统兼容性与硬件要求
+- 推荐系统：Debian 12 (Bookworm)、Debian 11、Ubuntu 22.04 LTS、Ubuntu 24.04 LTS、Rocky Linux 9、AlmaLinux 9、OpenCloudOS 9、Alibaba Cloud Linux 3。
+- 兼容系统：Debian 10+、Ubuntu 18.04+、已切换 Vault 归档源的 CentOS 7.x / 8.x。
+- 硬件要求：64 位纯净未装过建站环境的 Linux，最低 1 GB 内存、10 GB 可用磁盘（生产环境运行 MySQL 8.0 / Docker 推荐 2 GB+ 内存）。
+
+## 3. 一键安装脚本（需在 SSH 中以 root 权限执行，普通用户先运行 `sudo -i`）
+
+### 稳定版 12.0.0
+```bash
+url=https://install.pobaota.com/install/installStable_12.sh; if [ -f /usr/bin/curl ]; then curl -sSO "$url"; else wget -O installStable_12.sh "$url"; fi; sudo bash installStable_12.sh
+```
+
+### 正式版 13.1.0
+```bash
+url=https://install.pobaota.com/install/install_panel.sh; if [ -f /usr/bin/curl ]; then curl -sSO "$url"; else wget -O install_panel.sh "$url"; fi; sudo bash install_panel.sh
+```
+
+## 4. 高频 `bt` 命令行速查
+- `bt`：打开交互式编号维护菜单
+- `bt default` 或 `bt 14`：查看面板完整外网/内网登录地址、随机 8 位安全入口与用户名
+- `bt 5`：重置面板登录密码
+- `bt 6`：修改面板登录用户名
+- `bt 8`：修改面板监听端口（改前务必先在云厂商安全组放行新 TCP 端口）
+- `bt 1` / `bt 2` / `bt 3`（或 `bt start` / `bt stop` / `bt restart`）：启动 / 停止 / 重启面板服务（不影响线上 Nginx 与 MySQL 业务运行）
+- `bt 9`：清除面板缓存
+- `bt 10`：清除多次输错密码导致的登录限制
+- `bt 11`：取消安全入口限制
+- `bt 12`：取消面板域名访问绑定限制
+- `bt 13`：取消面板授权 IP 访问限制
+- `bt 22`：查看面板运行错误日志
+- `cat /www/server/panel/data/port.pl`：查看当前面板监听端口号
+- `cat /www/server/panel/data/admin_path.pl`：查看当前安全入口路径
+
+## 5. 常见故障快速解决
+1. 安装后浏览器无法打开面板：查看 `port.pl` 端口，在云服务商安全组入站规则以及本机 `ufw` / `firewalld` 放行该 TCP 端口，并使用 `bt default` 输出的完整带安全入口 URL 访问。
+2. 浏览器提示“连接不是私密连接”：面板默认启用自签名 HTTPS 加密登录，点击浏览器“高级 -> 继续前往”即可安全登录。
+3. CentOS 7 安装报 `Cannot find a valid baseurl for repo: base/7/x86_64`：因 CentOS 7 EOL 停服，需先将 `/etc/yum.repos.d/CentOS-Base.repo` 切换为 Vault 归档源并执行 `yum clean all && yum makecache`，或直接重装为 Debian 12 / Rocky Linux 9。

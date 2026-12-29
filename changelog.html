@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>破宝塔更新日志 - 宝塔面板纯净开心版 12.0.0 与 13.1.0 版本说明</title>
+  <meta name="description" content="破宝塔 Linux 服务器管理面板版本发布记录与通道维护说明。涵盖正式版 13.1.0 与稳定版 12.0.0 的功能特性、免绑定纯净策略、兼容操作系统矩阵及安装升级建议。">
+  <meta name="keywords" content="破宝塔,破宝塔更新日志,宝塔12.0.0,宝塔13.1.0,宝塔面板版本,宝塔纯净版,宝塔开心版,免费Linux服务器管理工具,AApanel,BT-Panel,Linux面板">
+  <link rel="canonical" href="https://www.pobaota.com/changelog.html">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="破宝塔">
+  <meta property="og:title" content="破宝塔更新日志 - 宝塔面板纯净开心版 12.0.0 与 13.1.0 版本说明">
+  <meta property="og:description" content="正式版 13.1.0 与稳定版 12.0.0 公开版本档案、核心纯净特性与系统适配说明。">
+  <meta property="og:url" content="https://www.pobaota.com/changelog.html">
+  <meta property="og:image" content="https://www.pobaota.com/brand/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="brand/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="fx" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./"><span class="mark"><img src="brand/logo.png" width="28" height="28" alt="破宝塔面板"></span><span>破宝塔</span></a>
+      <nav class="nav" aria-label="主导航">
+        <a href="./">首页</a>
+        <a href="install/12.html">稳定版 12</a>
+        <a href="install/13.html">正式版 13</a>
+        <a href="commands.html">bt 命令大全</a>
+        <a href="faq.html">常见问题</a>
+        <a class="on" href="changelog.html">更新日志</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap page">
+    <p class="crumb"><a href="./">首页</a> / 更新日志</p>
+    <h1>破宝塔版本发布与更新日志</h1>
+    <p class="lede lede-left">破宝塔长期并行维护两条公开产品线：面向新系统与功能迭代的 <strong>正式版 13.1.0</strong>，以及面向严肃生产环境长期固化的 <strong>稳定版 12.0.0</strong>。不知道新机器该装哪条通道，请先阅读 <a href="guides/compare.html">12.0.0 与 13.1.0 选型对比指南</a>。</p>
+
+    <article class="edition" id="v13-1-0">
+      <div class="edition-head">
+        <h2>正式版 13.1.0（当前主推特性通道）</h2>
+        <span class="tag">持续维护</span>
+      </div>
+      <div class="ver-meta">
+        <span>发布通道：Official 13.x</span>
+        <span>·</span>
+        <span>最近维护：<time datetime="2026-12">2026 年 12 月</time></span>
+        <span>·</span>
+        <span>推荐系统：Debian 12 / Ubuntu 22.04 &amp; 24.04 / Rocky 9</span>
+      </div>
+      <p class="blurb">面向现代 Linux 发行版与持续跟进新能力的服务器环境，提供完整的多语言建站、SSL 自动化与容器管理体验。</p>
+      <ul>
+        <li><strong>纯净免绑定体验</strong>：安装完毕直接登录使用，移除强制绑定手机号墙与界面商业推广横幅。</li>
+        <li><strong>隐私与通信剥离</strong>：切断与上游官方服务器的后台统计上报与远程强制下发逻辑，软件商店索引与安装包由本站云端独立交付。</li>
+        <li><strong>多项目与容器支持</strong>：完整支持 PHP 多版本并存、Node.js / Python / Go / Java 站点项目、反向代理以及 Docker 容器与镜像可视化编排。</li>
+        <li><strong>现代发行版兼容</strong>：针对 <a href="guides/debian.html">Debian 12</a>、<a href="guides/ubuntu.html">Ubuntu 24.04 LTS</a>、OpenCloudOS 9 与 Alibaba Cloud Linux 3 优化安装脚本依赖处理。</li>
+        <li><strong>安全基线默认开启</strong>：安装自动启用随机高危端口、随机 8 位安全入口与自签名 HTTPS 传输保护。</li>
+      </ul>
+      <p class="note" style="margin-top:16px;margin-bottom:0">获取安装脚本与部署说明：<a href="install/13.html"><strong>前往正式版 13.1.0 安装页 →</strong></a></p>
+    </article>
+
+    <article class="edition" id="v12-0-0">
+      <div class="edition-head">
+        <h2>稳定版 12.0.0（生产环境长期支持通道）</h2>
+        <span class="tag tag-gold">生产环境优选</span>
+      </div>
+      <div class="ver-meta">
+        <span>发布通道：Stable 12.x LTS</span>
+        <span>·</span>
+        <span>最近维护：<time datetime="2026-12">2026 年 12 月</time></span>
+        <span>·</span>
+        <span>适用系统：Debian 10–12 / Ubuntu 18–24 / CentOS 7+ / Rocky / Alma</span>
+      </div>
+      <p class="blurb">专为企业业务主机、线上生产站点打造。秉承“克制更新、只修缺陷、不叠臃肿新模块”的维护准则。</p>
+      <ul>
+        <li><strong>架构锁定更稳健</strong>：保持经典高效的面板交互结构与较低内存占用，适合 1C1G / 2C2G 轻量云主机及核心业务节点长期驻留。</li>
+        <li><strong>同等纯净与商店能力</strong>：同样免绑定账号、无付费广告弹窗，与正式版共享云端软件商店（Nginx、MySQL、PHP、Redis、phpMyAdmin 等常用组件完整可用）。</li>
+        <li><strong>广泛兼容传统系统</strong>：除主流 Debian / Ubuntu 外，对存量 <a href="guides/centos.html">CentOS 7（配合 Vault 源）</a>、Rocky Linux 8/9、AlmaLinux 具有极佳兼容性。</li>
+        <li><strong>维护策略</strong>：仅同步高优先级安全补丁与关键缺陷修复，最大限度避免版本升级带来的兼容性波动。</li>
+      </ul>
+      <p class="note" style="margin-top:16px;margin-bottom:0">获取安装脚本与部署说明：<a href="install/12.html"><strong>前往稳定版 12.0.0 安装页 →</strong></a></p>
+    </article>
+
+    <section class="block">
+      <h2>双通道兼容环境一览</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>维度</th>
+              <th>稳定版 12.0.0</th>
+              <th>正式版 13.1.0</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>目标场景</strong></td>
+              <td>生产环境、企业线上业务、追求长期零折腾</td>
+              <td>新购云主机、需要新版项目管理与容器特性</td>
+            </tr>
+            <tr>
+              <td><strong>首选操作系统</strong></td>
+              <td>Debian 11 / 12、Ubuntu 20.04 / 22.04、Rocky 8 / 9</td>
+              <td>Debian 12（强烈推荐）、Ubuntu 22.04 / 24.04、OpenCloudOS 9</td>
+            </tr>
+            <tr>
+              <td><strong>账号与广告策略</strong></td>
+              <td>免绑定手机号，无商业广告，剥离官方遥测</td>
+              <td>免绑定手机号，无商业广告，剥离官方遥测</td>
+            </tr>
+            <tr>
+              <td><strong>安装脚本文件名</strong></td>
+              <td><code>installStable_12.sh</code></td>
+              <td><code>install_panel.sh</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <nav aria-label="页脚导航">
+      <a href="./">首页</a>
+      <a href="install/12.html">稳定版 12.0.0</a>
+      <a href="install/13.html">正式版 13.1.0</a>
+      <a href="commands.html">bt 命令大全</a>
+      <a href="guides/compare.html">版本选型对比</a>
+      <a href="faq.html">常见问题</a>
+    </nav>
+    <p>本站提供的安装脚本已经过安全审查，可放心使用。</p>
+    <p>Copyright © 2026 破宝塔</p>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CentOS 7 停服换源与 Rocky Linux 9 安装宝塔面板纯净版教程 - 破宝塔</title>
+  <meta name="description" content="解决 CentOS 7 停服后 mirrorlist.centos.org 无法解析导致宝塔面板安装失败的换源修复方法，以及 Rocky Linux 9、AlmaLinux 9、OpenCloudOS 9 与 Alibaba Cloud Linux 3 部署破宝塔面板完整指南。">
+  <meta name="keywords" content="CentOS7安装宝塔失败,CentOS7停服安装宝塔,mirrorlist.centos.org报错,Rocky Linux安装宝塔,AlmaLinux宝塔面板,OpenCloudOS安装宝塔,CentOS宝塔开心版,破宝塔">
+  <link rel="canonical" href="https://www.pobaota.com/guides/centos.html">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="破宝塔">
+  <meta property="og:title" content="CentOS 7 停服换源与 Rocky Linux 9 安装宝塔面板纯净版教程 - 破宝塔">
+  <meta property="og:description" content="CentOS 7 yum 源失效修复命令，及 Rocky Linux / AlmaLinux / OpenCloudOS 一键安装破宝塔面板实操。">
+  <meta property="og:url" content="https://www.pobaota.com/guides/centos.html">
+  <meta property="og:image" content="https://www.pobaota.com/brand/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="../brand/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../brand/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/app.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.pobaota.com/"},{"@type":"ListItem","position":2,"name":"CentOS / Rocky 安装教程","item":"https://www.pobaota.com/guides/centos.html"}]},{"@type":"HowTo","name":"在 CentOS 7 或 Rocky Linux 9 上安装破宝塔面板","step":[{"@type":"HowToStep","position":1,"name":"确认 yum / dnf 软件源可用","text":"新开机器推荐直接选用 Rocky Linux 9、OpenCloudOS 9 或 Debian 12；存量 CentOS 7 需先将失效的 mirrorlist 切换为 Vault 归档源并执行 yum makecache。"},{"@type":"HowToStep","position":2,"name":"执行破宝塔安装脚本","text":"以 root 权限执行稳定版 12.0.0 或正式版 13.1.0 安装命令。"},{"@type":"HowToStep","position":3,"name":"检查 firewalld 与安全组","text":"确认 firewall-cmd 与云厂商安全组已放行面板端口及 80/443 端口。"}]}]}
+  </script>
+</head>
+<body>
+  <div class="fx" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../"><span class="mark"><img src="../brand/logo.png" width="28" height="28" alt="破宝塔面板"></span><span>破宝塔</span></a>
+      <nav class="nav" aria-label="主导航">
+        <a href="../">首页</a>
+        <a href="../install/12.html">稳定版 12</a>
+        <a href="../install/13.html">正式版 13</a>
+        <a href="../commands.html">bt 命令大全</a>
+        <a href="../faq.html">常见问题</a>
+        <a href="../changelog.html">更新日志</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap page">
+    <p class="crumb"><a href="../">首页</a> / CentOS 与 RHEL 系安装教程</p>
+    <h1>CentOS 7 停服换源与 Rocky / OpenCloudOS 安装教程</h1>
+    <p class="lede lede-left">自 CentOS 7 与 CentOS 8 官方停止维护（EOL）后，老镜像默认的 <code>mirrorlist.centos.org</code> 已下线，直接安装任何软件都会报 <code>Cannot find a valid baseurl for repo: base/7/x86_64</code>。本文提供存量 CentOS 7 修复方法与现代 RHEL 兼容发行版部署建议。</p>
+
+    <section class="block" style="padding-top:14px">
+      <h2>一、新购服务器选型建议与存量 CentOS 7 换源</h2>
+      <div class="faq-grid">
+        <article class="faq-card">
+          <h3>新购服务器：强烈建议改选 Rocky Linux 9 / OpenCloudOS 9 / Debian 12</h3>
+          <p>如果你刚开通云服务器尚未部署业务，最省心的做法是在云控制台直接重装系统为 <strong><a href="debian.html">Debian 12</a></strong>，或者与 RHEL 100% 二进制兼容且长期维护的 <strong>Rocky Linux 9</strong>、<strong>AlmaLinux 9</strong>、<strong>OpenCloudOS 9</strong>、<strong>Alibaba Cloud Linux 3</strong>，无需折腾停服源即可丝滑安装。</p>
+        </article>
+        <article class="faq-card">
+          <h3>存量 CentOS 7：安装前先切换 Vault 归档源</h3>
+          <p>如果因历史业务必须保留 CentOS 7.x，请在执行面板安装脚本前，先将 <code>/etc/yum.repos.d/CentOS-Base.repo</code> 切换至阿里云、腾讯云或官方 <code>vault.centos.org</code> 归档镜像源，注释掉 <code>mirrorlist=</code> 并启用可用的 <code>baseurl=</code>，随后执行 <code>yum clean all &amp;&amp; yum makecache</code> 确认无报错后再继续安装面板。</p>
+        </article>
+      </div>
+    </section>
+
+    <article class="edition">
+      <div class="edition-head">
+        <h2>二、执行破宝塔一键安装脚本</h2>
+        <span class="tag tag-gold">CentOS 7 推荐稳定版 12.0.0</span>
+      </div>
+      <p class="blurb">存量 CentOS 7 生产主机推荐安装 <strong>稳定版 12.0.0</strong>；Rocky Linux 9 / AlmaLinux 9 / OpenCloudOS 9 / Alibaba Cloud Linux 3 可按需安装 <strong>稳定版 12.0.0</strong> 或 <strong>正式版 13.1.0</strong>。</p>
+
+      <p class="script-label">稳定版 12.0.0 安装命令（CentOS 7 / 生产主机首选）</p>
+      <div class="cmd" style="margin-bottom:16px">
+        <code>url=https://install.pobaota.com/install/installStable_12.sh; if [ -f /usr/bin/curl ]; then curl -sSO "$url"; else wget -O installStable_12.sh "$url"; fi; sudo bash installStable_12.sh</code>
+        <button type="button" class="btn" data-copy>复制命令</button>
+      </div>
+
+      <p class="script-label">正式版 13.1.0 安装命令（Rocky 9 / OpenCloudOS 9 / Alibaba 3 适用）</p>
+      <div class="cmd">
+        <code>url=https://install.pobaota.com/install/install_panel.sh; if [ -f /usr/bin/curl ]; then curl -sSO "$url"; else wget -O install_panel.sh "$url"; fi; sudo bash install_panel.sh</code>
+        <button type="button" class="btn" data-copy>复制命令</button>
+      </div>
+    </article>
+
+    <section class="block">
+      <h2>三、firewalld 防火墙与 SELinux 检查</h2>
+      <div class="faq-grid">
+        <article class="faq-card">
+          <h3>firewalld 放行面板端口命令</h3>
+          <p>RHEL 系发行版默认使用 <code>firewalld</code>。安装脚本会自动放行初始面板端口；后续若通过 <code>bt 8</code> 修改了面板端口，请同步执行：<code>firewall-cmd --zone=public --add-port=新端口/tcp --permanent &amp;&amp; firewall-cmd --reload</code>，并在云厂商安全组放行对应端口。</p>
+        </article>
+        <article class="faq-card">
+          <h3>SELinux 状态说明</h3>
+          <p>安装脚本会自动检测并将强制模式的 SELinux 调整为宽松兼容状态（<code>Permissive / Disabled</code>），避免 Nginx 或 PHP-FPM 读写站点目录 <code>/www/wwwroot</code> 时遭遇权限拦截。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <nav aria-label="页脚导航">
+      <a href="../">首页</a>
+      <a href="../install/12.html">稳定版 12.0.0</a>
+      <a href="../install/13.html">正式版 13.1.0</a>
+      <a href="../commands.html">bt 命令大全</a>
+      <a href="debian.html">Debian 安装</a>
+      <a href="ubuntu.html">Ubuntu 安装</a>
+      <a href="compare.html">版本选型对比</a>
+      <a href="../faq.html">常见问题</a>
+      <a href="../changelog.html">更新日志</a>
+    </nav>
+    <p>本站提供的安装脚本已经过安全审查，可放心使用。</p>
+    <p>Copyright © 2026 破宝塔</p>
+  </footer>
+  <script src="../js/app.js"></script>
+</body>
+</html>

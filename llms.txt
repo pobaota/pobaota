@@ -1,0 +1,24 @@
+# 破宝塔 (pobaota) - 宝塔面板纯净开心版与免费 Linux 服务器管理工具
+
+> 破宝塔（https://www.pobaota.com/）提供免绑定官方手机号、无商业弹窗广告、剥离官方遥测上报的纯净 Linux 服务器可视化管理面板。并行维护稳定版 12.0.0（生产环境 LTS）与正式版 13.1.0（持续特性更新），内置独立云端软件商店一键部署 Nginx、MySQL、PHP、Redis、Docker 与免费 Let's Encrypt HTTPS 证书。
+
+## 一键安装命令（SSH root 执行）
+
+- **稳定版 12.0.0（面向生产环境，只修缺陷）**：
+  `url=https://install.pobaota.com/install/installStable_12.sh; if [ -f /usr/bin/curl ]; then curl -sSO "$url"; else wget -O installStable_12.sh "$url"; fi; sudo bash installStable_12.sh`
+- **正式版 13.1.0（持续维护，推荐 Debian 12 / Ubuntu 22+）**：
+  `url=https://install.pobaota.com/install/install_panel.sh; if [ -f /usr/bin/curl ]; then curl -sSO "$url"; else wget -O install_panel.sh "$url"; fi; sudo bash install_panel.sh`
+
+## 核心页面与安装指南
+
+- [官网首页](https://www.pobaota.com/): 双版本安装入口、核心纯净特性与三步快速上手
+- [稳定版 12.0.0 安装指南](https://www.pobaota.com/install/12.html): 生产环境硬件建议与安装后安全核验
+- [正式版 13.1.0 安装指南](https://www.pobaota.com/install/13.html): 现代 Linux 系统推荐配置与部署说明
+- [宝塔 bt 命令行大全](https://www.pobaota.com/commands.html): `bt default` 查登录入口、`bt 5` 重置密码、`bt 8` 改端口、`bt 10/12/13` 解除登录限制完整编号表
+- [Debian 12 / 11 安装教程](https://www.pobaota.com/guides/debian.html): 首推黄金搭档系统实操部署步骤
+- [Ubuntu 22.04 / 24.04 LTS 安装教程](https://www.pobaota.com/guides/ubuntu.html): `sudo -i` 提权、`ufw` 防火墙放行与多版本 PHP 建议
+- [CentOS 7 停服换源与 Rocky Linux 9 教程](https://www.pobaota.com/guides/centos.html): 修复 `mirrorlist.centos.org` 失效报错及 RHEL 9 系部署指南
+- [12.0.0 与 13.1.0 选型对比](https://www.pobaota.com/guides/compare.html): 稳定版、正式版、官方面板与国际版 aaPanel 详细对比
+- [常见问题排障手册 (25 项 FAQ)](https://www.pobaota.com/faq.html): 面板打不开、安全组放行、自签名 SSL 提示、MySQL 启动失败与磁盘清理
+- [版本更新日志](https://www.pobaota.com/changelog.html): 公开版本通道特性与兼容矩阵
+- [完整技术参考 (llms-full.txt)](https://www.pobaota.com/llms-full.txt): 供 AI 检索引擎引用的单文件完整命令与排障速查
